@@ -1,0 +1,49 @@
+# Cuadrante montaje 2026 — versión instalable (PWA)
+
+Este paquete conserva los datos y la lógica del HTML que se facilitó y añade los archivos necesarios para poder instalarlo desde el navegador del móvil y guardar una copia para consulta sin conexión.
+
+## Importante: privacidad
+
+El cuadrante contiene nombres y asignaciones. GitHub Pages publica la página en Internet y no ofrece contraseña para un sitio normal de GitHub Pages. No publiques estos archivos allí hasta confirmar que los datos pueden ser visibles para cualquier persona que acceda a la dirección. Un repositorio privado, por sí solo, NO convierte el sitio publicado en privado.
+
+## Publicar en GitHub Pages (solo si aceptas que sea público)
+
+1. Entra en https://github.com e inicia sesión o crea una cuenta.
+2. Pulsa **New repository**.
+3. Pon como nombre `cuadrante-montaje-2026`.
+4. Selecciona **Public** (en GitHub Free, Pages requiere repositorio público) y crea el repositorio.
+5. En el repositorio, pulsa **Add file > Upload files**.
+6. Descomprime este ZIP en tu ordenador y arrastra al repositorio TODOS los archivos de esta carpeta, de modo que `index.html` quede en la raíz (no dentro de otra subcarpeta).
+7. Pulsa **Commit changes**.
+8. Abre **Settings > Pages**.
+9. En **Build and deployment**, elige **Deploy from a branch**.
+10. Selecciona la rama **main** y la carpeta **/(root)**; pulsa **Save**.
+11. Espera a que termine el despliegue. En **Settings > Pages** aparecerá el enlace del sitio. La dirección tendrá una forma similar a `https://TU-USUARIO.github.io/cuadrante-montaje-2026/`.
+12. Abre ese enlace y comprueba que carga correctamente.
+
+## Instalarlo en Android
+
+1. Abre el enlace con Chrome.
+2. Abre el menú de los tres puntos.
+3. Pulsa **Instalar aplicación** o **Añadir a pantalla de inicio** (el texto depende del dispositivo).
+4. Confirma. Aparecerá un icono en la pantalla de inicio.
+
+## Instalarlo en iPhone
+
+1. Abre el enlace con Safari.
+2. Pulsa **Compartir**.
+3. Elige **Añadir a pantalla de inicio**.
+4. Activa **Abrir como app web** si aparece esa opción y pulsa **Añadir**.
+
+Cada compañero debe instalarlo desde el mismo enlace en su móvil. En su primer uso, cada uno elige su nombre en el desplegable. La selección se guarda en el almacenamiento local de ese navegador/dispositivo.
+
+## Actualizar el cuadrante
+
+Cuando cambien los turnos, modifica `index.html` y vuelve a subirlo al repositorio sustituyendo el anterior. El sitio se actualizará al publicarse el cambio; cuando se actualice la app instalada, deberá conectarse a Internet para descargar la nueva versión. El service worker conserva la última versión visitada para consulta sin conexión.
+
+## Archivos
+
+- `index.html`: la página original con las referencias para PWA.
+- `manifest.webmanifest`: nombre, iconos y modo de visualización.
+- `sw.js`: caché y soporte básico sin conexión.
+- `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: iconos.

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuadrante montaje 2026</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6f9;--card:#fff;--tx:#14202e;--mut:#667385;--ac:#1d5fd1;--acbg:#e3edfc;--bd:#dde3ea;--hi:#fff4d6;--tb:#dbe7fb;--sb:#fbefc4;--xb:#f6d9d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161f;--card:#18222e;--tx:#e8eef5;--mut:#92a0b1;--ac:#6ea3f5;--acbg:#1c3354;--bd:#2a3644;--hi:#3a3216;--tb:#1f3556;--sb:#4a4018;--xb:#4a2424;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161f;--card:#18222e;--tx:#e8eef5;--mut:#92a0b1;--ac:#6ea3f5;--acbg:#1c3354;--bd:#2a3644;--hi:#3a3216;--tb:#1f3556;--sb:#4a4018;--xb:#4a2424;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:.85rem;margin-bottom:12px}
+select{width:100%;padding:12px;font-size:1rem;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:.95rem}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.next{background:var(--acbg);border-radius:14px;padding:14px;margin-bottom:12px}
+.next b{font-size:1.1rem}
+.next small{color:var(--mut);display:block}
+.stats{display:flex;gap:8px;margin-bottom:12px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stats strong{display:block;font-size:1.3rem}
+.stats span{font-size:.72rem;color:var(--mut)}
+h2{font-size:.95rem;text-transform:capitalize;margin:18px 0 6px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.row.past{opacity:.5}
+.row.me{background:var(--hi)}
+.row.t{background:var(--tb)}
+.row.s{background:var(--sb)}
+.row.x{background:var(--xb);color:var(--mut)}
+.row.now{outline:2px solid var(--ac)}
+.row .d{font-weight:600;white-space:nowrap}
+.row .p{text-align:right}
+.row .p em{color:var(--mut);font-style:normal;font-size:.8rem;display:block}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font-size:.75rem;color:var(--mut);margin-bottom:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.empty{color:var(--mut);text-align:center;padding:20px}
+</style>
+
+<meta name="description" content="Consulta el cuadrante de montaje desde el móvil.">
+<meta name="theme-color" content="#1d5fd1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cuadrante 2026">
+</head>
+<body>
+<main>
+<h1>Cuadrante montaje 2026</h1>
+<div class="sub">Del 30 de noviembre de 2026 al 7 de abril de 2027</div>
+<select id="who" aria-label="¿Quién eres?"></select>
+<div class="tabs">
+<button id="t1" class="on">Mis días</button>
+<button id="t2">Todos</button>
+</div>
+<div id="out"></div>
+</main>
+<script>
+const N={CA:"Calata",RA:"Raúl",MI:"Miguel",AL:"Alejandro",NO:"Nono",CR:"Carlos",DC:"David Campaña",CC:"Carlos Calata",LE:"Lele",TE:"Teoría"};
+const S=[
+["2026-11-30","2026-12-02","c","CA,RA"],["2026-12-03","2026-12-04","c","CA,CR"],["2026-12-07","2026-12-08","c","MI,AL"],
+["2026-12-09","2026-12-09","c","CA,RA"],["2026-12-10","2026-12-11","c","MI,AL"],["2026-12-14","2026-12-15","c","NO,CR"],
+["2026-12-16","2026-12-16","c","CA,RA"],["2026-12-17","2026-12-18","c","NO,CR"],["2026-12-21","2026-12-22","c","MI,AL"],
+["2026-12-23","2026-12-23","c","CA,RA"],["2026-12-24","2026-12-25","x","Navidad"],["2026-12-28","2026-12-30","c","NO,CR"],
+["2026-12-31","2027-01-06","x","Sin clase"],["2027-01-07","2027-01-07","c","CA,NO"],["2027-01-08","2027-01-12","s","DC,CC"],
+["2027-01-13","2027-01-13","c","CA,RA"],["2027-01-14","2027-01-15","c","NO,CR"],["2027-01-18","2027-01-22","t","TE"],
+["2027-01-25","2027-01-26","c","NO,CR"],["2027-01-27","2027-01-27","c","CA,RA"],["2027-01-28","2027-01-29","c","NO,CR"],
+["2027-02-01","2027-02-02","c","MI,AL"],["2027-02-03","2027-02-03","c","CA,RA"],["2027-02-04","2027-02-05","c","MI,AL"],
+["2027-02-08","2027-02-12","t","TE"],["2027-02-15","2027-02-16","c","MI,AL"],["2027-02-17","2027-02-17","c","CA,RA"],
+["2027-02-18","2027-02-19","c","MI,AL"],["2027-02-22","2027-02-23","c","NO,CR"],["2027-02-24","2027-02-24","c","CA,RA"],
+["2027-02-25","2027-02-26","c","NO,CR"],["2027-03-01","2027-03-01","x","Sin clase"],["2027-03-02","2027-03-02","c","MI,AL"],
+["2027-03-03","2027-03-03","c","CA,RA"],["2027-03-04","2027-03-05","c","MI,AL"],["2027-03-08","2027-03-09","c","NO,CR"],
+["2027-03-10","2027-03-10","c","CA,RA"],["2027-03-11","2027-03-12","c","NO,CR"],["2027-03-15","2027-03-16","c","MI,AL"],
+["2027-03-17","2027-03-17","c","CA,RA"],["2027-03-18","2027-03-19","c","MI,AL"],["2027-03-22","2027-03-22","c","NO,CR"],
+["2027-03-23","2027-03-23","c","NO,CA"],["2027-03-24","2027-03-24","c","CA,RA"],["2027-03-25","2027-03-26","x","Sin clase"],
+["2027-03-29","2027-03-30","c","MI,AL"],["2027-03-31","2027-03-31","c","CA,RA"],["2027-04-01","2027-04-02","c","MI,AL"],
+["2027-04-05","2027-04-05","c","NO,CR"],["2027-04-06","2027-04-07","c","CA,RA"],["2027-04-08","2027-04-09","x","Sin clase"]
+];
+const wd=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const P=s=>{const a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])};
+const days=[];
+S.forEach(([a,b,t,v])=>{
+ for(let d=P(a);d<=P(b);d.setDate(d.getDate()+1)){
+  if(d.getDay()===0||d.getDay()===6)continue;
+  days.push({k:key(d),date:new Date(d),t,ids:t==="x"?[]:v.split(","),label:t==="x"?v:""});
+ }
+});
+const sel=document.getElementById("who"),out=document.getElementById("out");
+const order=["CA","RA","MI","AL","NO","CR","DC","CC","LE","TE"];
+sel.innerHTML='<option value="">Elige tu nombre…</option>'+order.map(i=>`<option value="${i}">${N[i]}</option>`).join("");
+let me="",tab=1;
+try{me=localStorage.getItem("me")||"";if(!N[me])me=""}catch(e){}
+sel.value=me;
+const fmt=d=>wd[d.getDay()]+" "+d.getDate();
+const today=key(new Date());
+const tagName={t:"Teoría",s:"Sellante"};
+function group(list,fn){
+ let h="",m="";
+ list.forEach(x=>{
+  const mm=x.date.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+  if(mm!==m){m=mm;h+=`<h2>${mm}</h2>`}
+  h+=fn(x);
+ });
+ return h;
+}
+const others=(x,who)=>x.ids.filter(i=>i!==who).map(i=>N[i]);
+function render(){
+ document.getElementById("t1").className=tab===1?"on":"";
+ document.getElementById("t2").className=tab===2?"on":"";
+ if(tab===1){
+  if(!me){out.innerHTML='<div class="empty">Elige tu nombre arriba para ver tus días.</div>';return}
+  const mine=days.filter(x=>x.ids.includes(me));
+  if(!mine.length){out.innerHTML='<div class="empty">Ahora mismo no tienes días asignados.</div>';return}
+  const up=mine.filter(x=>x.k>=today),nx=up[0];
+  let h="";
+  if(nx){
+   const o=others(nx,me).join(" y ");
+   h+=`<div class="next"><small>Tu próxima clase</small><b>${fmt(nx.date)} de ${nx.date.toLocaleDateString("es-ES",{month:"long"})}</b><small>${nx.t==="t"?"Teoría":o?"con "+o:""}${nx.t==="s"?" · sellante":""}</small></div>`;
+  }else h+='<div class="next"><b>El curso ha terminado</b></div>';
+  h+=`<div class="stats"><div><strong>${mine.length}</strong><span>días en total</span></div><div><strong>${mine.length*6}</strong><span>horas</span></div><div><strong>${up.length}</strong><span>por delante</span></div></div>`;
+  h+=group(mine,x=>{const o=others(x,me).join(" y ");
+   return `<div class="row ${x.t==="t"?"t":x.t==="s"?"s":""} ${x.k<today?"past":""}"><span class="d">${fmt(x.date)}</span><span class="p">${x.t==="t"?"Teoría":o}${x.t==="s"?"<em>Sellante</em>":x.t==="c"?"<em>tu pareja</em>":""}</span></div>`});
+  out.innerHTML=h;
+ }else{
+  const nd=days.find(x=>x.k>=today&&x.t!=="x");
+  out.innerHTML='<div class="leg"><span><i style="background:var(--tb)"></i>Teoría</span><span><i style="background:var(--sb)"></i>Sellante</span><span><i style="background:var(--xb)"></i>Sin clase</span></div>'+
+  group(days,x=>x.t==="x"
+   ?`<div class="row x"><span class="d">${fmt(x.date)}</span><span class="p">${x.label}</span></div>`
+   :`<div ${nd&&nd.k===x.k?'id="nx"':""} class="row ${x.t==="t"?"t":x.t==="s"?"s":""} ${me&&x.ids.includes(me)?"me":""} ${x.k<today?"past":""} ${nd&&nd.k===x.k?"now":""}"><span class="d">${fmt(x.date)}</span><span class="p">${x.t==="t"?"Teoría":x.ids.map(i=>N[i]).join(" y ")}${x.t==="s"?"<em>Sellante</em>":""}</span></div>`);
+ }
+}
+sel.onchange=()=>{me=sel.value;try{localStorage.setItem("me",me)}catch(e){}render()};
+document.getElementById("t1").onclick=()=>{tab=1;render();window.scrollTo(0,0)};
+document.getElementById("t2").onclick=()=>{tab=2;render();const e=document.getElementById("nx");if(e)e.scrollIntoView({block:"center"})};
+render();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.error('No se pudo registrar el service worker:', error);
+    });
+  });
+}
+</script>
+</body>
+</html>
